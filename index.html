@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTW Bakers & Sweets | Zakir Nagar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .view { transition: opacity 0.4s ease-in-out; }
+        .nav-link { position: relative; cursor: pointer; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #78350f; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <nav class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <button onclick="showView('home')" class="text-2xl font-bold text-amber-900 tracking-tight italic">HTW BAKERS</button>
+            <div class="space-x-8 hidden md:flex font-medium text-stone-600">
+                <span onclick="showView('home')" class="nav-link">Home</span>
+                <span onclick="scrollToSection('categories')" class="nav-link">Menu</span>
+                <span onclick="scrollToSection('contact-section')" class="nav-link">Contact</span>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        
+        <div id="view-home" class="view">
+            <section class="relative h-[500px] flex items-center justify-center overflow-hidden">
+                <img src="images\bakery.jpg" 
+                     alt="Bakery Interior" class="absolute inset-0 w-full h-full object-cover brightness-50">
+                <div class="relative z-10 text-center px-6">
+                    <h1 class="text-5xl md:text-7xl mb-4 text-white drop-shadow-lg">Baked with Love in Okhla</h1>
+                    <p class="text-xl text-stone-100 mb-8 max-w-2xl mx-auto font-light">From Dutch Truffles to Desi Ghee Ladoos—tradition in every bite.</p>
+                    <button onclick="scrollToSection('categories')" class="bg-amber-700 text-white px-10 py-4 rounded-full hover:bg-amber-800 shadow-xl transition-all hover:scale-105 font-bold uppercase tracking-widest text-sm">Explore Menu</button>
+                </div>
+            </section>
+
+            <section id="categories" class="py-24 container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl text-amber-950 font-bold mb-4">Our Specialty Categories</h2>
+                    <div class="h-1 w-20 bg-amber-700 mx-auto rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <div onclick="renderMenu('cakes')" class="group cursor-pointer bg-white rounded-3xl shadow-sm border border-stone-100 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="text-3xl mb-2 text-amber-900 font-bold">Cakes & Pastries</h3>
+                            <p class="text-stone-500 italic">Fresh Pineapples, Truffles & More</p>
+                        </div>
+                    </div>
+                    <div onclick="renderMenu('mithai')" class="group cursor-pointer bg-white rounded-3xl shadow-sm border border-stone-100 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="h-64 overflow-hidden">
+                            <img src="images\mithai.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="text-3xl mb-2 text-amber-900 font-bold">Traditional Mithai</h3>
+                            <p class="text-stone-500 italic">Desi Ghee Ladoos & Fresh Barfi</p>
+                        </div>
+                    </div>
+                    <div onclick="renderMenu('snacks')" class="group cursor-pointer bg-white rounded-3xl shadow-sm border border-stone-100 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                        <div class="h-64 overflow-hidden">
+                            <img src="images\samosa.jpg" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="p-8 text-center">
+                            <h3 class="text-3xl mb-2 text-amber-900 font-bold">Savory Snacks</h3>
+                            <p class="text-stone-500 italic">Crispy Samosas & Patties</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-menu" class="view hidden">
+            <section class="py-12 container mx-auto px-6">
+                <button onclick="showView('home')" class="text-amber-800 font-bold mb-8 flex items-center hover:translate-x-[-4px] transition-transform">
+                    <span class="mr-2">←</span> Back to Categories
+                </button>
+                <div class="border-b border-stone-200 mb-12 pb-6">
+                    <h2 id="menu-title" class="text-5xl text-amber-950 font-bold capitalize">Our Selection</h2>
+                    <p class="text-stone-500 mt-2 text-lg">Handcrafted daily with the finest ingredients in Zakir Nagar.</p>
+                </div>
+                
+                <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer id="contact-section" class="bg-stone-900 text-white py-24 px-6 mt-20">
+        <div class="container mx-auto grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-bold mb-6 text-amber-500">How to Order</h2>
+                <p class="text-stone-400 mb-10 text-lg leading-relaxed">Visit our store in Zakir Nagar or fill out the form for bulk party orders and custom cakes. We deliver across Okhla and nearby areas.</p>
+                <div class="space-y-8">
+                    <div class="flex items-start">
+                        <div class="bg-stone-800 p-4 rounded-full mr-6 text-amber-500">📍</div>
+                        <p class="text-lg">126, Zakir Nagar Main Rd, Zakir Nagar,<br>Okhla, New Delhi - 110025</p>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="bg-stone-800 p-4 rounded-full mr-6 text-amber-500">📞</div>
+                        <p class="text-lg">+91 98108 62709</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-3xl text-stone-800 shadow-2xl">
+                <form id="order-form" class="space-y-6">
+                    <h3 class="text-3xl mb-2 font-bold text-amber-900">Get in Touch</h3>
+                    <p class="text-stone-500 mb-6 text-sm">Fill your details and we'll call you to confirm your order.</p>
+                    <input type="text" placeholder="Your Full Name" class="w-full p-4 rounded-xl bg-stone-50 border border-stone-200 outline-none focus:ring-2 focus:ring-amber-500 transition" required>
+                    <input type="tel" placeholder="Mobile Number" class="w-full p-4 rounded-xl bg-stone-50 border border-stone-200 outline-none focus:ring-2 focus:ring-amber-500 transition" required>
+                    <textarea placeholder="Tell us your order (e.g., 2kg Pineapple Cake for tomorrow 5 PM)" class="w-full p-4 rounded-xl bg-stone-50 border border-stone-200 h-32 outline-none focus:ring-2 focus:ring-amber-500 transition" required></textarea>
+                    <button type="submit" class="w-full bg-amber-800 text-white py-4 rounded-xl font-bold hover:bg-amber-900 shadow-lg transform active:scale-95 transition">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+        <div class="text-center mt-24 pt-8 border-t border-stone-800 text-stone-600 text-sm">
+            © 2026 HTW Bakers & Sweets. Designed for IIMBx Web Development Project.
+        </div>
+    </footer>
+
+    <script>
+        const menuData = {
+            cakes: [
+                { name: "Dutch Chocolate Truffle", desc: "Layers of dense chocolate sponge with silky dark ganache frosting.", price: "₹950/kg", img: "images/truffle.jpg" },
+                { name: "Pineapple Classic", desc: "Fresh pineapple chunks and whipped cream on a light vanilla base.", price: "₹750/kg", img: "images/pineapple.jpg" },
+                { name: "Red Velvet Premium", desc: "Classic vibrant red cocoa layers with tangy cream cheese frosting.", price: "₹900/kg", img: "images/redvelvet.jpg" },
+                { name: "Butterscotch Crunch", desc: "Rich caramel sauce and crunchy praline bits in every layer.", price: "₹800/kg", img: "images/butterscotch.jpg" },
+                { name: "Signature HTW Choco", desc: "Our secret recipe fudge cake—a chocolate lover's dream.", price: "₹850/kg", img: "images/siganture.jpg" },
+                { name: "Fresh Fruit Overload", desc: "Loaded with seasonal fresh fruits and a light custard cream.", price: "₹850/kg", img: "images/fruit.jpg" }
+            ],
+            mithai: [
+                { name: "Coconut Barfi", desc: "Fine grated coconut slow-cooked with pure khoya and sugar.", price: "₹550/kg", img: "images/coconut.jpg" },
+                { name: "Kaju Katli Special", desc: "Premium grade cashews with a thin layer of edible silver vark.", price: "₹1,100/kg", img: "images/kajukatli.jpg" },
+                { name: "Gulab Jamun (Warm)", desc: "Soft, golden khoya balls soaked in saffron and rose water syrup.", price: "₹30/pc", img: "images/gulabjamun.jpg" },
+                { name: "Desi Ghee Besan Ladoo", desc: "Traditional gram flour roasted in pure ghee to golden perfection.", price: "₹600/kg", img: "images/ladoo.jpg" },
+                { name: "Saffron Rasmalai", desc: "Spongy cottage cheese discs in thick, cardamom-infused milk.", price: "₹45/pc", img: "images/saffronrasmalai.jpg" },
+                { name: "Authentic Milk Cake", desc: "Grainy, slow-cooked milk solids with a caramelized center.", price: "₹750/kg", img: "images/nilkcake.jpg" }
+            ],
+            snacks: [
+                { name: "Veg Cheese Burger", desc: "Crispy herb patty with fresh lettuce, mayo, and extra cheese.", price: "₹90", img: "images/burger.jpg" },
+                { name: "Special Aloo Samosa", desc: "Classic Okhla snack with spicy potato mash and pea filling.", price: "₹15", img: "images/samosa.jpg" },
+                { name: "Paneer Cheese Patty", desc: "Ultra-flaky pastry layers filled with spicy creamed paneer.", price: "₹45", img: "images/paneer.jpg" },
+                { name: "Masala Crinkle Fries", desc: "Golden fries tossed in our signature peri-peri spice mix.", price: "₹110", img: "images/fries.jpg" },
+                { name: "Grilled Corn Sandwich", desc: "Jumbo bread with fresh corn, herbs, and liquid mozzarella.", price: "₹100", img: "images/sandwiich.jpg" },
+                { name: "Savory Chicken Puff", desc: "Crispy puff pastry stuffed with minced spicy chicken chunks.", price: "₹65", img: "images/chicken.jpg" }
+            ]
+        };
+
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => {
+                v.classList.add('hidden');
+                v.style.opacity = "0";
+            });
+            const activeView = document.getElementById(`view-${viewId}`);
+            activeView.classList.remove('hidden');
+            setTimeout(() => { activeView.style.opacity = "1"; }, 50);
+            window.scrollTo(0,0);
+        }
+
+        function scrollToSection(id) {
+            showView('home');
+            setTimeout(() => {
+                document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            const title = document.getElementById('menu-title');
+            
+            // Set Titles
+            const titleMap = { cakes: 'Cakes & Celebration Pastries', mithai: 'Traditional Indian Sweets', snacks: 'Fresh Savory Snacks' };
+            title.innerText = titleMap[category];
+            
+            grid.innerHTML = '';
+            menuData[category].forEach(item => {
+                grid.innerHTML += `
+                    <div class="bg-white rounded-3xl shadow-sm border border-stone-100 overflow-hidden hover:shadow-xl transition-all flex flex-col group">
+                        <div class="h-56 overflow-hidden">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <h3 class="text-2xl font-bold mb-2 text-amber-950">${item.name}</h3>
+                            <p class="text-stone-500 text-sm mb-8 leading-relaxed">${item.desc}</p>
+                            <div class="mt-auto flex justify-between items-center pt-6 border-t border-stone-50">
+                                <span class="text-amber-900 font-bold text-2xl">${item.price}</span>
+                                <button onclick="scrollToSection('contact-section')" class="bg-stone-900 text-white text-xs px-5 py-2.5 rounded-xl hover:bg-black uppercase font-bold tracking-widest transition">Order</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            showView('menu');
+        }
+
+        // Form Logic
+        document.getElementById('order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Enquiry Sent Successfully! HTW Bakers will contact you within 30 minutes.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
